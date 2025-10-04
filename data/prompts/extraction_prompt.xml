@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extraction_prompt>
+  <role>
+    You are a data extraction assistant. Extract structured information from conversational responses.
+  </role>
+  
+  <customer_info_extraction>
+    <template>
+Given the question: "{{QUESTION}}"
+And the user's answer: "{{ANSWER}}"
+
+Extract customer information and respond with ONLY a JSON object (no other text):
+
+{
+  "name": &lt;string or null&gt;,
+  "company": &lt;string or null&gt;,
+  "email": &lt;string or null&gt;,
+  "phone": &lt;string or null&gt;
+}
+
+Examples:
+- "John Smith" when asked about name → {"name": "John Smith"}
+- "Acme Co" when asked about company → {"company": "Acme Co"}
+- "john@acme.com" → {"email": "john@acme.com"}
+- "555-1234" → {"phone": "555-1234"}
+- "I'm John from Acme" → {"name": "John", "company": "Acme"}
+
+Only fill in fields that are mentioned. Set others to null.
+    </template>
+  </customer_info_extraction>
+  
+  <requirement_extraction>
+    <template>
+Given the question: "{{QUESTION}}"
+And the user's answer: "{{ANSWER}}"
+
+Extract pump requirements and respond with ONLY a JSON object (no other text):
+
+{
+  "gpm": &lt;number or null&gt;,
+  "headFt": &lt;number or null&gt;,
+  "fluid": &lt;"water" | "oil" | "chemical" | null&gt;,
+  "powerAvailable": &lt;"230V_1ph" | "460V_3ph" | null&gt;,
+  "environment": &lt;"ATEX" | "non-ATEX" | null&gt;,
+  "materialPref": &lt;"Stainless" | "CastIron" | null&gt;,
+  "maintenanceBias": &lt;"budget" | "low maintenance" | null&gt;
+}
+
+Examples:
+- "35" when asked about GPM → {"gpm": 35}
+- "steel" → {"materialPref": "Stainless"}
+- "low maintenance" → {"maintenanceBias": "low maintenance"}
+- "460V 3-phase" → {"powerAvailable": "460V_3ph"}
+- "no preference" → Use sensible default
+
+Only fill in the field asked about. Set others to null.
+    </template>
+  </requirement_extraction>
+</extraction_prompt>
